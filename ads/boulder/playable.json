@@ -1,0 +1,59 @@
+{
+  "enabled": true,
+  "style": "game",
+  "package": "com.solocodelab.boulder",
+  "utm": {
+    "source": "jazzin_house",
+    "medium": "house_ad",
+    "campaign": "boulder",
+    "content": "playable"
+  },
+  "close_after_s": 5,
+  "colors": {
+    "accent": "#FFC21F",
+    "bg_top": "#0A0A14",
+    "bg_bottom": "#171734",
+    "text": "#FFFFFF",
+    "cloud_text": "#1B1B1B"
+  },
+  "texts": {
+    "app_name": {
+      "en": "JazzIn Boulder",
+      "lt": "JazzIn Boulder"
+    },
+    "title": {
+      "en": "Level 12/25  Twin Sparks",
+      "lt": "Lygis 12/25  Dvi kibirkštys"
+    },
+    "hint": {
+      "en": "Tap the cave to move Ginta – or just watch.",
+      "lt": "Bakstelėk urvą, kad Ginta žengtų – arba tiesiog stebėk."
+    },
+    "done": {
+      "en": "Cave cleared! 25 levels of gem puzzles in JazzIn Boulder.",
+      "lt": "Urvas išvalytas! 25 deimantų galvosūkių lygiai „JazzIn Boulder“."
+    },
+    "cta": {
+      "en": "Download now",
+      "lt": "Atsisiųsk dabar"
+    },
+    "again": {
+      "en": "Play again",
+      "lt": "Žaisti dar"
+    },
+    "b_title": {
+      "en": "JazzIn Boulder",
+      "lt": "JazzIn Boulder"
+    },
+    "b_tag": {
+      "en": "Dig, collect gems, escape",
+      "lt": "Kask, rink deimantus, bėk"
+    },
+    "b_cta": {
+      "en": "Install",
+      "lt": "Įdiegti"
+    }
+  },
+  "banner_enabled": false,
+  "play_url": "https://play.google.com/apps/testing/com.solocodelab.boulder"
+}
