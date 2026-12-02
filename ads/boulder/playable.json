@@ -22,20 +22,20 @@
       "lt": "JazzIn Boulder"
     },
     "title": {
-      "en": "Level 12/25  Twin Sparks",
-      "lt": "Lygis 12/25  Dvi kibirkštys"
+      "en": "Dig your way out!",
+      "lt": "Išsikask iš urvo!"
     },
     "hint": {
-      "en": "Tap the cave to move Ginta – or just watch.",
-      "lt": "Bakstelėk urvą, kad Ginta žengtų – arba tiesiog stebėk."
+      "en": "Tap where to go",
+      "lt": "Bakstelėk, kur eiti"
     },
     "done": {
-      "en": "Cave cleared! 25 levels of gem puzzles in JazzIn Boulder.",
-      "lt": "Urvas išvalytas! 25 deimantų galvosūkių lygiai „JazzIn Boulder“."
+      "en": "Cave cleared! Try all 25 levels in the Boulder closed test.",
+      "lt": "Urvas išvalytas! Išbandyk visus 25 lygius Boulder uždarame teste."
     },
     "cta": {
-      "en": "Download now",
-      "lt": "Atsisiųsk dabar"
+      "en": "Become a tester",
+      "lt": "Tapk testuotoju"
     },
     "again": {
       "en": "Play again",
@@ -52,6 +52,14 @@
     "b_cta": {
       "en": "Install",
       "lt": "Įdiegti"
+    },
+    "cta_sub": {
+      "en": "Closed test on Google Play",
+      "lt": "Uždaras testas Google Play"
+    },
+    "oops": {
+      "en": "Again!",
+      "lt": "Dar kartą!"
     }
   },
   "banner_enabled": false,
