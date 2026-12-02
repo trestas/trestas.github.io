@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JazzIn: Tile Shuttle Puzzle – What you push out comes back</title>
+  <meta name="description" content="JazzIn: Tile Shuttle Puzzle is a logic puzzle for Android. Push a tile in, shift a whole row or column, and use the tile that drops out as your next move. Endless levels, daily boards, no timer.">
+  <link rel="canonical" href="https://trestas.github.io/tileshuttle/">
+  <link rel="icon" href="favicon.png" type="image/png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="JazzIn: Tile Shuttle Puzzle – What you push out comes back">
+  <meta property="og:description" content="Every tile you push out becomes your next move. Endless levels that get harder step by step, a daily board, no timer.">
+  <meta property="og:url" content="https://trestas.github.io/tileshuttle/">
+  <meta property="og:image" content="https://trestas.github.io/tileshuttle/banner.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    .shots { display: flex; gap: 12px; overflow-x: auto; margin-top: 28px; padding-bottom: 8px; }
+    .shots img { height: 420px; width: auto; border-radius: 14px; border: 1px solid var(--line); flex: none; }
+    .badge.soon { opacity: 0.85; cursor: default; }
+    .banner img { max-width: 100%; height: auto; border-radius: 16px; border: 1px solid var(--line); }
+    details { border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; margin-top: 10px; background: var(--surface); }
+    summary { cursor: pointer; font-weight: 600; }
+  </style>
+</head>
+<body>
+<main>
+  <nav class="lang"><a href="../">SoloCodeLab</a><a href="#lt">Lietuviškai</a></nav>
+
+  <section class="hero">
+    <img src="icon.png" width="128" height="128" alt="JazzIn: Tile Shuttle app icon: a blue circle and a yellow triangle riding a conveyor ring">
+    <h1>JazzIn: Tile Shuttle Puzzle</h1>
+    <p class="tagline">What you push out comes back</p>
+    <!-- Kai programėlė bus Play parduotuvėje, pakeisti į: <a class="badge" href="https://play.google.com/store/apps/details?id=com.solocodelab.tileshuttle">Get it on Google Play</a> -->
+    <span class="badge soon">Coming soon to Google Play</span>
+  </section>
+
+  <div class="banner"><img src="banner.png" width="1024" height="500" alt="JazzIn: Tile Shuttle: a 4 by 4 board with a conveyor belt around it"></div>
+
+  <p>Push a tile into the grid and the whole row or column shifts. The tile that drops out rides a conveyor belt around
+    the board and becomes the piece you place next. Every move sets up the next one. Which tile do you want to come back?</p>
+
+  <div class="shots">
+    <img src="shot1.png" alt="Choose a gate and preview the shift before you confirm" loading="lazy">
+    <img src="shot2.png" alt="The tile that drops out rides the belt and returns through another gate" loading="lazy">
+    <img src="shot3.png" alt="A solved board with stars and the shortest solution" loading="lazy">
+  </div>
+
+  <div class="cards">
+    <div class="card"><h3><span class="dot"></span>Preview before you push</h3><p>Pick a gate and see which tile will come out before you commit.</p></div>
+    <div class="card"><h3><span class="dot"></span>Endless levels</h3><p>Ten short lessons, then levels that get a little harder step by step. Level 50 is the same on every device.</p></div>
+    <div class="card"><h3><span class="dot"></span>Daily board</h3><p>A new 3 × 3 and 4 × 4 board every day, the same for everyone.</p></div>
+    <div class="card"><h3><span class="dot"></span>No pressure</h3><p>No timer and no move limit. Use hints, undo any move or restart.</p></div>
+    <div class="card"><h3><span class="dot"></span>Beat your best</h3><p>Earn stars and replay any level you have solved to find a shorter way.</p></div>
+    <div class="card"><h3><span class="dot"></span>Offline, English and Lithuanian</h3><p>Play without internet. The game follows your phone language.</p></div>
+  </div>
+
+  <h2>How to play</h2>
+  <details open><summary>The basics</summary>
+    <p>Choose a gate on the edge of the board, then a row or column. The active tile goes in, the line shifts and the tile at the other end drops out.
+      Match the marked cells in the goal picture (hold the goal card to see it on the board). Fewer pushes earn more stars.</p>
+  </details>
+  <details><summary>The conveyor belt</summary>
+    <p>The tile that dropped out travels around the board and becomes your next move. The gate catches it automatically;
+      speed up the belt when you are ready. Plan a few moves ahead with the chain tool and run them with one tap.</p>
+  </details>
+  <details><summary>Levels and groups</summary>
+    <p>Levels unlock one after another and come in groups of five to ten with their own names. When you reach a group, the next one appears.
+      The first ten levels teach the rules. After that every level is a little harder than the last, with new tricks such as gates that
+      switch after every push.</p>
+  </details>
+
+  <h2 id="lt">Lietuviškai</h2>
+  <p>„JazzIn: Tile Shuttle Puzzle“ – loginis galvosūkis Android įrenginiams. Įstumk plytelę ir pasislinks visa eilė ar stulpelis.
+    Išstumta plytelė konvejeriu apvažiuoja lentą ir tampa kitu tavo ėjimu. Yra begaliniai lygiai, kurie sunkėja palaipsniui
+    (pirmi dešimt – mokomieji), dienos lentos, užuominos ir ėjimų atšaukimas, nėra laikmačio ar ėjimų limito. Žaisti galima be interneto.
+    Netrukus „Google Play“.</p>
+
+  <p class="muted">Looking for more? See <a href="../">JazzIn: Sudoku &amp; Killer Sudoku</a>,
+    <a href="../blocks.html">JazzIn: Block Puzzle</a> or <a href="../trackout/">JazzIn: TrackOut</a>.</p>
+
+  <footer>
+    <p><a href="privacy.html">Privacy policy</a> · <a href="privacy.html#lt">Privatumo politika</a> ·
+      <a href="mailto:solocodelab@gmail.com">solocodelab@gmail.com</a></p>
+    <p>© 2026 SoloCodeLab</p>
+  </footer>
+</main>
+</body>
+</html>
