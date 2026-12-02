@@ -21,8 +21,20 @@
     "again": {
       "en": "Play again",
       "lt": "Žaisti dar"
+    },
+    "b_title": {
+      "en": "JazzIn Tile Shuttle",
+      "lt": "JazzIn Tile Shuttle"
+    },
+    "b_tag": {
+      "en": "What you push out comes back",
+      "lt": "Ką išstūmei, tas sugrįžta"
+    },
+    "b_cta": {
+      "en": "Install",
+      "lt": "Įdiegti"
     }
   },
-  "banner_enabled": false,
+  "banner_enabled": true,
   "play_url": "https://play.google.com/apps/testing/com.solocodelab.tileshuttle"
 }
