@@ -3,48 +3,117 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>JazzIn – Where Logic Finds Its Rhythm</title>
-  <meta name="description" content="JazzIn: Classic, Killer, Jigsaw and Diagonal sudoku for Android. Every puzzle is solvable by logic alone, from beginner to extreme.">
+  <title>JazzIn – Calm logic puzzles for Android</title>
+  <meta name="description" content="JazzIn is a family of calm logic puzzle games for Android by SoloCodeLab: sudoku, block puzzle and more. Free, offline, no account.">
+  <link rel="canonical" href="https://trestas.github.io/">
   <link rel="icon" href="favicon.png" type="image/png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="JazzIn – Calm logic puzzles for Android">
+  <meta property="og:description" content="A family of calm logic puzzle games for Android: sudoku, block puzzle and more.">
+  <meta property="og:url" content="https://trestas.github.io/">
+  <meta property="og:image" content="https://trestas.github.io/sudoku/icon.png">
   <link rel="stylesheet" href="style.css">
+  <style>
+    .apps { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin-top: 28px; }
+    .app { display: flex; gap: 16px; align-items: flex-start; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 16px; }
+    .app img { width: 72px; height: 72px; border-radius: 16px; flex: none; box-shadow: 0 3px 12px rgb(57 73 171 / 0.2); }
+    .app h3 { margin: 0; font-size: 1.1rem; }
+    .app h3 a { text-decoration: none; }
+    .app .tag { margin: 2px 0 8px; color: var(--muted); font-size: 0.95rem; }
+    .app .links { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 0.9rem; }
+    .app .links .badge { margin: 0; padding: 6px 14px; font-size: 0.9rem; }
+    .badge.soon { opacity: 0.8; cursor: default; }
+  </style>
 </head>
 <body>
 <main>
   <section class="hero">
-    <img src="icon.png" alt="JazzIn app icon: a sudoku grid with a gold centre cell">
+    <img src="sudoku/icon.png" alt="JazzIn: a sudoku grid with a gold centre cell">
     <h1>JazzIn</h1>
-    <p class="tagline">Where Logic Finds Its Rhythm</p>
-    <a class="badge" href="https://play.google.com/store/apps/details?id=com.solocodelab.nonet">Get it on Google Play</a>
+    <p class="tagline">Calm logic puzzles for Android</p>
   </section>
 
-  <section class="video">
-    <div class="video-frame">
-      <iframe src="https://www.youtube-nocookie.com/embed/xvYmgI2xJaw" title="JazzIn: Sudoku &amp; Killer Sudoku - Official Trailer"
-        loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+  <p style="text-align:center">JazzIn is a small family of puzzle games made by SoloCodeLab. Each one is free to play, works offline,
+    needs no account and is built around clear logic instead of guessing.</p>
+
+  <div class="apps">
+    <div class="app">
+      <img src="sudoku/icon.png" alt="JazzIn: Sudoku app icon">
+      <div>
+        <h3><a href="sudoku/">JazzIn: Sudoku &amp; Killer Sudoku</a></h3>
+        <p class="tag">Where logic finds its rhythm. Classic, Killer, Jigsaw and Diagonal sudoku, every puzzle solvable by logic.</p>
+        <div class="links">
+          <a class="badge" href="https://play.google.com/store/apps/details?id=com.solocodelab.nonet">Google Play</a>
+          <a href="sudoku/">Details</a> · <a href="sudoku/privacy.html">Privacy</a>
+        </div>
+      </div>
     </div>
-    <p class="muted"><a href="https://www.youtube.com/watch?v=xvYmgI2xJaw">Watch the trailer on YouTube</a></p>
-  </section>
+    <div class="app">
+      <img src="blockpuzzle/icon.png" alt="JazzIn: Block Puzzle app icon">
+      <div>
+        <h3><a href="blockpuzzle/">JazzIn: Block Puzzle</a></h3>
+        <p class="tag">Find your next move. Fit blocks, clear lines, build combos. Classic 8×8, Nonet 9×9, daily challenge and Zen mode.</p>
+        <div class="links">
+          <a class="badge" href="https://play.google.com/store/apps/details?id=com.solocodelab.blockpuzzle">Google Play</a>
+          <a href="blockpuzzle/">Details</a> · <a href="blockpuzzle/privacy.html">Privacy</a>
+        </div>
+      </div>
+    </div>
+    <div class="app">
+      <img src="trackout/icon.png" alt="JazzIn: TrackOut app icon">
+      <div>
+        <h3><a href="trackout/">JazzIn: TrackOut</a></h3>
+        <p class="tag">Leave a path for everyone. Draw a route for each shape and plan the order they leave.</p>
+        <div class="links">
+          <span class="badge soon">Coming soon</span>
+          <a href="trackout/">Details</a> · <a href="trackout/privacy.html">Privacy</a>
+        </div>
+      </div>
+    </div>
+    <div class="app">
+      <img src="tileshuttle/icon.png" alt="JazzIn: Tile Shuttle Puzzle app icon">
+      <div>
+        <h3><a href="tileshuttle/">JazzIn: Tile Shuttle Puzzle</a></h3>
+        <p class="tag">What you push out comes back. Shift a row or column and use the tile that drops out as your next move.</p>
+        <div class="links">
+          <span class="badge soon">Coming soon</span>
+          <a href="tileshuttle/">Details</a> · <a href="tileshuttle/privacy.html">Privacy</a>
+        </div>
+      </div>
+    </div>
+    <div class="app">
+      <img src="boulder/icon.png" alt="JazzIn Boulder: Gem Puzzle app icon">
+      <div>
+        <h3><a href="boulder/">JazzIn Boulder: Gem Puzzle</a></h3>
+        <p class="tag">Every move changes the cave. A turn-based cave puzzle: dig, collect gems and outsmart falling boulders.</p>
+        <div class="links">
+          <span class="badge soon">Coming soon</span>
+          <a href="boulder/">Details</a> · <a href="boulder/privacy.html">Privacy</a>
+        </div>
+      </div>
+    </div>
+  </div>
 
+  <h2>What they have in common</h2>
   <div class="cards">
-    <div class="card"><h3><span class="dot"></span>Four kinds of sudoku</h3><p>Classic, Killer, Jigsaw and Diagonal.</p></div>
-    <div class="card"><h3><span class="dot"></span>Six levels</h3><p>From Beginner, for learning the game, to Extreme.</p></div>
-    <div class="card"><h3><span class="dot"></span>No guessing</h3><p>Every puzzle is solvable step by step with logic.</p></div>
-    <div class="card"><h3><span class="dot"></span>Daily challenge</h3><p>A new puzzle every day, streaks and leaderboards.</p></div>
-    <div class="card"><h3><span class="dot"></span>Hints that teach</h3><p>Hints explain the technique, not just the answer.</p></div>
-    <div class="card"><h3><span class="dot"></span>40+ languages</h3><p>Including English, Lithuanian, German, Spanish and more.</p></div>
+    <div class="card"><h3><span class="dot"></span>Logic first</h3><p>Puzzles you can solve by thinking, not by luck.</p></div>
+    <div class="card"><h3><span class="dot"></span>Free and offline</h3><p>Play without an account or a connection. Ads keep the games free; a one-time purchase removes them in the games that offer it.</p></div>
+    <div class="card"><h3><span class="dot"></span>Your data stays yours</h3><p>No names, emails or locations. Anonymous statistics can be switched off in each app's settings.</p></div>
   </div>
 
   <h2>Lietuviškai</h2>
-  <p>JazzIn (anksčiau Nonet) – Sudoku žaidimas Android įrenginiams: standartinis, Killer, dėlionės ir įstrižainių
-    Sudoku, 6 sunkumo lygiai, dienos iššūkis. Kiekvienas galvosūkis sprendžiamas vien logika,
-    be spėjimų. <a href="https://play.google.com/store/apps/details?id=com.solocodelab.nonet">Atsisiųskite iš Google Play</a>.</p>
+  <p>JazzIn – nedidelė ramių logikos galvosūkių šeima Android įrenginiams, kurią kuria SoloCodeLab. Žaidimai
+    nemokami, veikia be interneto, nereikalauja paskyros ir remiasi logika, o ne spėjimais. Pasirinkite žaidimą aukščiau.</p>
+
+  <h2>Contact</h2>
+  <p>Questions, feedback or data requests: <a href="mailto:solocodelab@gmail.com">solocodelab@gmail.com</a>.</p>
 
   <footer>
-    <p><a href="privacy.html">Privacy policy</a> · <a href="privacy.html#lt">Privatumo politika</a> ·
-      <a href="blockpuzzle/">JazzIn: Block Puzzle</a> ·
-      <a href="trackout/">JazzIn: TrackOut</a> ·
-      <a href="tileshuttle/">JazzIn: Tile Shuttle</a> ·
+    <p><a href="sudoku/privacy.html">Sudoku privacy</a> ·
       <a href="blockpuzzle/privacy.html">Block Puzzle privacy</a> ·
+      <a href="trackout/privacy.html">TrackOut privacy</a> ·
+      <a href="tileshuttle/privacy.html">Tile Shuttle privacy</a> ·
+      <a href="boulder/privacy.html">Boulder privacy</a> ·
       <a href="mailto:solocodelab@gmail.com">solocodelab@gmail.com</a></p>
     <p>© 2026 SoloCodeLab</p>
   </footer>
