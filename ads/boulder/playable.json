@@ -30,12 +30,12 @@
       "lt": "Bakstelėk, kur eiti"
     },
     "done": {
-      "en": "Cave cleared! Try all 25 levels in the Boulder closed test.",
-      "lt": "Urvas išvalytas! Išbandyk visus 25 lygius Boulder uždarame teste."
+      "en": "Cave cleared! All 25 levels are waiting in JazzIn Boulder.",
+      "lt": "Urvas išvalytas! Visi 25 lygiai laukia „JazzIn Boulder“."
     },
     "cta": {
-      "en": "Become a tester",
-      "lt": "Tapk testuotoju"
+      "en": "Install",
+      "lt": "Įdiegti"
     },
     "again": {
       "en": "Play again",
@@ -54,14 +54,13 @@
       "lt": "Įdiegti"
     },
     "cta_sub": {
-      "en": "Closed test on Google Play",
-      "lt": "Uždaras testas Google Play"
+      "en": "Free on Google Play",
+      "lt": "Nemokamai Google Play"
     },
     "oops": {
       "en": "Again!",
       "lt": "Dar kartą!"
     }
   },
-  "banner_enabled": false,
-  "play_url": "https://play.google.com/apps/testing/com.solocodelab.boulder"
+  "banner_enabled": false
 }
