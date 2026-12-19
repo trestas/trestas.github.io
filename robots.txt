@@ -1,2 +1,3 @@
 User-agent: *
 Disallow: /ads/
+Sitemap: https://trestas.github.io/sitemap.xml

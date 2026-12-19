@@ -6,12 +6,14 @@
 <link rel="icon" href="../favicon.png">
 <style>
 *{box-sizing:border-box}body{margin:0;color:#18244d;background:#f4f3ec;font:17px/1.5 system-ui,sans-serif}main{max-width:640px;margin:auto;padding:20px 16px}a{color:#3447ab;font-weight:650}header,nav,section{display:flex;align-items:center;gap:10px;justify-content:space-between}header a{text-decoration:none;font-size:26px}article{background:#192858;color:white;padding:clamp(18px,5vw,36px);border-radius:24px;margin:18px 0;box-shadow:0 6px 0 #cfd2df}h1{font-size:clamp(26px,5vw,38px);line-height:1.13;margin:14px 0}strong{color:#ffda76;letter-spacing:.08em;font-size:13px}pre{background:#0e193c;color:#94f5dc;text-align:center;padding:18px 2px;font:bold clamp(18px,5vw,26px)/1.4 monospace;border-radius:14px}button,#play{font:inherit;font-weight:650;cursor:pointer;border:none;padding:12px;border-radius:12px;background:#fff;color:#192858}#choices{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}button:hover,button:focus-visible,button[aria-pressed=true]{background:#ffda76}#result{min-height:3em;margin:12px 0 0;color:#adf8e7}section{justify-content:flex-start;background:white;border-radius:16px;padding:14px}img{border-radius:14px}#play{background:#3548ad;color:white;display:inline-block;text-decoration:none;margin-top:8px;font-size:15px}nav{margin:20px 0;flex-wrap:wrap}nav button{font-size:15px}footer{border-top:1px solid #ccc;padding:16px 0;font-size:14px}#games{display:flex;gap:10px;flex-wrap:wrap;font-size:15px;margin-bottom:16px}
-</style></head>
+</style><link rel="alternate" type="application/rss+xml" title="JazzIn Puzzle Break" href="/puzzle-break/feed.xml">
+</head>
 <body><main><header><a href="../">JazzIn</a><small>Puzzle Break · SoloCodeLab</small></header>
 <article><strong id="label"></strong><h1 id="title">13 tiny logic puzzles</h1><p id="question"></p><pre id="board"></pre><div id="choices"></div><p role="status" id="result"></p></article>
 <noscript>Turn on JavaScript to play or <a href="../">browse the games</a>.</noscript>
 <section><img id="icon" width="64" height="64" alt=""><div><a id="game"></a><br><a id="play"></a></div></section>
 <nav><button id="prev">← Back</button><button id="share">Share puzzle</button><button id="next">Next →</button></nav>
+<p><a href="killer-13.html">Bonus Killer Sudoku · Which digit must be in the 13 cage?</a></p>
 <div id="games"></div><footer>Mini puzzles inspired by JazzIn games for Android.<br>Independent developer · <a href="mailto:solocodelab@gmail.com">solocodelab@gmail.com</a></footer>
 </main><script>
 const games=[['Sudoku & Killer Sudoku','sudoku','nonet'],['TrackOut','trackout','trackout'],['Block Puzzle','blockpuzzle','blockpuzzle'],['Boulder: Gem Puzzle','boulder','boulder'],['Tile Shuttle Puzzle','tileshuttle',null]]
