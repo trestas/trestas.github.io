@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JazzIn Puzzle Break • 13 quick logic puzzles</title>
+<meta name="description" content="Try a tiny Killer Sudoku, escape a cave or slide tiles. Solve 13 logic challenges and discover five JazzIn Android games by SoloCodeLab.">
+<link rel="canonical" href="https://trestas.github.io/puzzle-break/"><meta property="og:image" content="https://trestas.github.io/sudoku/icon.png">
+<link rel="icon" href="../favicon.png">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#18244d;background:#f4f3ec;font:17px/1.5 system-ui,sans-serif}main{max-width:640px;margin:auto;padding:20px 16px}a{color:#3447ab;font-weight:650}header,nav,section{display:flex;align-items:center;gap:10px;justify-content:space-between}header a{text-decoration:none;font-size:26px}article{background:#192858;color:white;padding:clamp(18px,5vw,36px);border-radius:24px;margin:18px 0;box-shadow:0 6px 0 #cfd2df}h1{font-size:clamp(26px,5vw,38px);line-height:1.13;margin:14px 0}strong{color:#ffda76;letter-spacing:.08em;font-size:13px}pre{background:#0e193c;color:#94f5dc;text-align:center;padding:18px 2px;font:bold clamp(18px,5vw,26px)/1.4 monospace;border-radius:14px}button,#play{font:inherit;font-weight:650;cursor:pointer;border:none;padding:12px;border-radius:12px;background:#fff;color:#192858}#choices{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}button:hover,button:focus-visible,button[aria-pressed=true]{background:#ffda76}#result{min-height:3em;margin:12px 0 0;color:#adf8e7}section{justify-content:flex-start;background:white;border-radius:16px;padding:14px}img{border-radius:14px}#play{background:#3548ad;color:white;display:inline-block;text-decoration:none;margin-top:8px;font-size:15px}nav{margin:20px 0;flex-wrap:wrap}nav button{font-size:15px}footer{border-top:1px solid #ccc;padding:16px 0;font-size:14px}#games{display:flex;gap:10px;flex-wrap:wrap;font-size:15px;margin-bottom:16px}
+</style></head>
+<body><main><header><a href="../">JazzIn</a><small>Puzzle Break · SoloCodeLab</small></header>
+<article><strong id="label"></strong><h1 id="title">13 tiny logic puzzles</h1><p id="question"></p><pre id="board"></pre><div id="choices"></div><p role="status" id="result"></p></article>
+<noscript>Turn on JavaScript to play or <a href="../">browse the games</a>.</noscript>
+<section><img id="icon" width="64" height="64" alt=""><div><a id="game"></a><br><a id="play"></a></div></section>
+<nav><button id="prev">← Back</button><button id="share">Share puzzle</button><button id="next">Next →</button></nav>
+<div id="games"></div><footer>Mini puzzles inspired by JazzIn games for Android.<br>Independent developer · <a href="mailto:solocodelab@gmail.com">solocodelab@gmail.com</a></footer>
+</main><script>
+const games=[['Sudoku & Killer Sudoku','sudoku','nonet'],['TrackOut','trackout','trackout'],['Block Puzzle','blockpuzzle','blockpuzzle'],['Boulder: Gem Puzzle','boulder','boulder'],['Tile Shuttle Puzzle','tileshuttle',null]]
+const puzzles=[
+[0,'A sum of four','Two different digits from 1 to 9 go in this Killer Sudoku cage. Which pair fits?','□ + □ = 4',['2 + 2','1 + 3','1 + 4'],1,'Only 1 and 3 add up to 4 without repeating a digit.'],
+[1,'One narrow exit','Move one piece at a time to the right. Pieces cannot pass each other. Who has to leave second?','A · C · B →',['A','B','C'],2,'B leaves first. That frees C, then A.'],
+[2,'Fill the line','Dots are gaps. Which straight piece fills the row exactly?','■ ■ · · · ■ ■ ■',['1 × 3','1 × 2','1 × 4'],0,'Three consecutive gaps need a bar of three.'],
+[3,'Under the rock','A rock falls straight down when the soil below it is removed. Which soil square supports the round rock?','· ◆ ● ·\nA B C D',['B','C','D'],1,'The round rock sits over C. The diamond over B is a gem.'],
+[4,'The returning tile','Slide 8 in from the left. The last tile drops out and becomes your next tile. Which one is it?','8 → [2 5 7]',['8','2','7'],2,'The row becomes 8 2 5 and 7 drops out.'],
+[2,'Double clear','Fill the centre gap. How many complete rows and columns will clear together?','· ■ ·\n■ · ■\n· ■ ·',['2','1','4'],0,'The middle row and the middle column both fill up.'],
+[0,'One empty cell','Every digit from 1 to 9 appears once in a Sudoku row. What goes in the gap?','8 3 6 1 · 7 4 9 2',['3','5','6'],1,'Only 5 is absent from the row.'],
+[1,'Route around the wall','Move up, down, left or right from A to B. You cannot cross a wall (#). How many steps on the shortest route?','A # B\n· # ·\n· · ·',['4','5','6'],2,'Two down, two across and two back up.'],
+[3,'Gem run','Start at S, collect both gems (◆) and reach E. Move one square at a time, never diagonally. Fewest steps?','S · ◆\n· · ·\n◆ · E',['8','6','4'],0,'Reach a gem in 2 steps, cross to the other in 4, then take 2 to the exit.'],
+[4,'Two pushes','Push 4 in from the left. Push the ejected tile back in from the left. What is in the middle now?','4 → [1 2 3]',['1','4','3'],1,'First 4 1 2, then 3 4 1.'],
+[2,'Room for a square','Which pair of rows has space for a 2 × 2 square? Dots are empty.','1  · ■ · ■\n2  ■ · · ■\n3  ■ · · ·\n4  · ■ · ■',['1 + 2','3 + 4','2 + 3'],2,'Rows 2 and 3 share two empty columns in the middle.'],
+[0,'A cage of seventeen','Two different digits from 1 to 9 total 17. Which digit must be in the cage?','□ + □ = 17',['8','7','6'],0,'Even 7 plus 9 falls short. Only 8 and 9 work.'],
+[1,'The last exit','A must leave before C. B must leave after C. Which order works?','A → C    C → B',['B C A','A C B','C A B'],1,'C has to come between A and B.']
+]
+const $=id=>document.getElementById(id), url=new URL(location.href)
+const day=Math.floor((Date.now()-Date.parse('2026-12-19T00:00:00+02:00'))/86400000)
+const requested=Number(url.searchParams.get('p'))
+let i=Number.isInteger(requested)&&requested>=1&&requested<=13?requested-1:Math.max(0,Math.min(day,12))
+const active=day>=0&&day<13
+for(const [name,path] of games){const a=document.createElement('a');a.href='../'+path+'/';a.textContent=name;$('games').append(a)}
+function render(){
+const [g,title,q,board,options,key,why]=puzzles[i], [name,path,pkg]=games[g]
+$('label').textContent='PUZZLE '+(i+1)+' / 13   ·   '+name.toUpperCase()
+$('title').textContent=title;$('question').textContent=q;$('board').textContent=board
+$('choices').replaceChildren();$('result').textContent='';$('share').textContent='Share puzzle'
+options.forEach((v,n)=>{const b=document.createElement('button');b.textContent=v;b.onclick=()=>{
+for(const e of $('choices').children)e.setAttribute('aria-pressed',String(e===b))
+$('result').textContent=n===key?'Correct! '+why:'Try another move.'
+};$('choices').append(b)})
+$('icon').src='../'+path+'/icon.png';$('game').textContent='JazzIn · '+name;$('game').href='../'+path+'/'
+const src=['youtube','social','share'].includes(url.searchParams.get('src'))?url.searchParams.get('src'):'jazzin_web'
+$('play').href=pkg&&active?'https://play.google.com/store/apps/details?id=com.solocodelab.'+pkg+'&referrer='+encodeURIComponent('utm_source='+src+'&utm_medium=organic&utm_campaign=jazzin_dec26&utm_content=p'+(i+1)):$('game').href
+$('play').textContent=pkg?(active?'Get it on Google Play →':'Game details →'):'Preview · Closed test →'
+}
+function change(d){i=(i+d+13)%13;url.searchParams.set('p',i+1);history.replaceState(null,'',url);render()}
+$('prev').onclick=()=>change(-1);$('next').onclick=()=>change(1)
+$('share').onclick=async()=>{const link=location.origin+location.pathname+'?p='+(i+1)+'&src=share'
+try{if(navigator.share)await navigator.share({title:'JazzIn Puzzle Break',text:puzzles[i][1]+' — can you solve it?',url:link})
+else{await navigator.clipboard.writeText(link);$('share').textContent='Link copied'}}catch(e){if(e.name!=='AbortError')window.prompt('Copy puzzle link',link)}}
+render()
+</script></body></html>

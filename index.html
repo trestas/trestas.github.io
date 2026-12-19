@@ -36,6 +36,10 @@
   <p style="text-align:center">JazzIn is a small family of puzzle games made by SoloCodeLab. Each one is free to play, works offline,
     needs no account and is built around clear logic instead of guessing.</p>
 
+  <aside hidden id="puzzle-break" style="text-align:center;background:var(--primary-soft);padding:16px;border-radius:16px">
+    <strong>JazzIn · Puzzle Break</strong> &nbsp; <a href="puzzle-break/">Solve today’s mini puzzle →</a>
+  </aside>
+  <script>document.getElementById('puzzle-break').hidden = Date.now() >= Date.parse('2027-01-01T00:00:00+02:00')</script>
   <div class="apps">
     <div class="app">
       <img src="sudoku/icon.png" alt="JazzIn: Sudoku app icon">
