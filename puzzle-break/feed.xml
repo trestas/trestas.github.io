@@ -2,6 +2,11 @@
 <rss version="2.0"><channel>
 <title>JazzIn Puzzle Break</title><link>https://trestas.github.io/puzzle-break/</link>
 <description>Short logic puzzles with hints and solutions from SoloCodeLab.</description><language>en</language>
+<item><title>TrackOut: two routes, one detour</title>
+<link>https://trestas.github.io/puzzle-break/detour.html?src=rss</link>
+<guid>https://trestas.github.io/puzzle-break/detour.html</guid>
+<pubDate>Sun, 20 Dec 2026 17:21:59 GMT</pubDate>
+<description>Can you get both pairs home on a 4 by 4 board? Tap out two routes without sharing a square. A hint and a solution are included.</description></item>
 <item><title>Killer Sudoku: the hidden digit in a cage of 13</title>
 <link>https://trestas.github.io/puzzle-break/killer-13.html?src=rss</link>
 <guid>https://trestas.github.io/puzzle-break/killer-13.html</guid>

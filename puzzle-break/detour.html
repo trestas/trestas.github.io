@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TrackOut • The detour | JazzIn Puzzle Break</title>
+<meta name="description" content="Can you connect both pairs on a 4×4 board without crossing paths? Play this free mini route puzzle inspired by JazzIn TrackOut.">
+<link rel="canonical" href="https://trestas.github.io/puzzle-break/detour.html">
+<link rel="alternate" type="application/rss+xml" title="JazzIn Puzzle Break" href="feed.xml">
+<meta property="og:image" content="https://trestas.github.io/trackout/icon.png">
+<link rel="icon" href="../trackout/icon.png">
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:570px;padding:18px;background:#f6f5ee;color:#192858;font:16px/1.45 system-ui,sans-serif}
+a{color:#384ab2;font-weight:650}h1{font-size:clamp(26px,6vw,36px);line-height:1.15;margin:16px 0 6px}p{margin:8px 0 14px}
+#grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;max-width:320px;padding:12px;background:#15234a;border-radius:20px;margin:auto}
+button,.cta{border:0;border-radius:12px;padding:10px 14px;background:white;color:#192858;font:inherit;font-weight:700;cursor:pointer}
+#grid button{aspect-ratio:1;padding:0;background:#334570;color:#fff;font-size:26px;line-height:1}
+#grid .wall{background:#101a35;color:#8490ab;cursor:default}
+#grid .A{background:#80edd6;color:#12234b}#grid .B{background:#ffcf73;color:#12234b}
+#grid .head{box-shadow:inset 0 0 0 4px white}
+button:focus-visible{outline:3px solid #cf50a7;outline-offset:1px}
+nav,section{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;align-items:center}
+#msg{text-align:center;min-height:2.9em;margin:10px 0 0;font-weight:600}
+details{border-bottom:1px solid #d5d9de;padding:12px 0}summary{cursor:pointer;font-weight:650}
+.cta{background:#384ab2;color:white;text-decoration:none}
+section{margin:20px 0}footer{font-size:14px;text-align:center}
+</style></head>
+<body><a href="./?p=2">← JazzIn Puzzle Break</a>
+<h1>Two routes. One detour.</h1>
+<p>Connect A to a and B to b. Tap one square at a time, moving up, down, left or right. Avoid walls and the other pair. Never reuse a square. Some squares can stay empty.</p>
+<div id="grid" aria-label="Four by four route puzzle"></div>
+<noscript><pre>A # · #
+· · · B
+· b a ·
+· · · #</pre></noscript>
+<div id="msg" role="status"></div>
+<nav><button id="undo">Undo</button><button id="reset">Reset</button><button id="share">Share</button></nav>
+<details><summary>Hint</summary><p>Look at the exits from B. Can you leave the two squares to its left free for the gold route?</p></details>
+<details><summary>Show the solution</summary><p>A goes ↓ ↓ ↓ → → ↑. B goes ← ← ↓. The longer route around the bottom leaves both middle squares free.</p></details>
+<section><a class="cta" id="play" href="../trackout/">Explore JazzIn TrackOut</a><a href="https://www.youtube.com/watch?v=OTh7OouEIL4">Watch the trailer</a></section>
+<footer>Inspired by <a href="../trackout/">JazzIn TrackOut</a> for Android · <a href="feed.xml">RSS</a><br>SoloCodeLab · <a href="mailto:solocodelab@gmail.com">solocodelab@gmail.com</a></footer>
+<script>
+const $=id=>document.getElementById(id), cells='A#.#...B.ba....#', routes={A:[0],B:[7]}, moves=[]
+let current='A'
+const done=k=>cells[routes[k].at(-1)]===k.toLowerCase()
+const other=k=>k==='A'?'B':'A'
+const dist=(i,j)=>Math.abs(i%4-j%4)+Math.abs((i>>2)-(j>>2))
+const available=(i,k)=>dist(i,routes[k].at(-1))===1&&(cells[i]==='.'||cells[i]===k.toLowerCase())&&!routes.A.includes(i)&&!routes.B.includes(i)
+function draw(note){
+ const won=done('A')&&done('B')
+ Array.from($('grid').children).forEach((el,i)=>{
+ const k=routes.A.includes(i)?'A':routes.B.includes(i)?'B':null
+ const c=cells[i], wall=c==='#'
+ el.className=wall?'wall':(k||c.toUpperCase())+(k===current&&!won&&i===routes[current].at(-1)?' head':'')
+ el.textContent=wall?'×':c!=='.'?c:k==='A'?'●':k==='B'?'◆':'·'
+ el.setAttribute('aria-label','Row '+((i>>2)+1)+', column '+(i%4+1)+', '+(wall?'wall':c==='.'?(k?'route '+k:'empty'):(c===c.toUpperCase()?'start ':'finish ')+c))
+ })
+ $('msg').textContent=won?'Both routes connected! Try the full game below.':note||(![...cells].some((_,i)=>available(i,current))?'No way through. Undo a move or reset.':'Move '+current+' toward '+current.toLowerCase()+'. Tap a start to switch routes.')
+ $('undo').disabled=!moves.length
+}
+function tap(i){
+ if(done('A')&&done('B'))return
+ if(i===0||i===7){const k=cells[i];if(!done(k))current=k;draw();return}
+ if(!available(i,current)){draw('Choose an unused neighbour of '+current+' or undo.');return}
+ routes[current].push(i);moves.push(current)
+ if(done(current))current=other(current)
+ draw()
+}
+for(let i=0;i<16;i++){const b=document.createElement('button');b.disabled=cells[i]==='#';b.onclick=()=>tap(i);$('grid').append(b)}
+$('undo').onclick=()=>{if(moves.length){current=moves.pop();routes[current].pop();draw()}}
+$('reset').onclick=()=>{moves.length=0;routes.A.length=routes.B.length=1;current='A';draw()}
+$('share').onclick=async()=>{const url='https://trestas.github.io/puzzle-break/detour.html?src=share'
+try{if(navigator.share)await navigator.share({title:'JazzIn TrackOut',text:'Can you connect both pairs without crossing paths?',url})
+else{await navigator.clipboard.writeText(url);$('share').textContent='Copied'}}catch(e){if(e.name!=='AbortError')window.prompt('Copy puzzle link',url)}}
+if(Date.now()<Date.parse('2027-01-01T00:00:00+02:00')){
+ const src=new URLSearchParams(location.search).get('src')
+ $('play').href='https://play.google.com/store/apps/details?id=com.solocodelab.trackout&referrer='+encodeURIComponent('utm_source='+(['rss','youtube','social','share'].includes(src)?src:'jazzin_web')+'&utm_medium=organic&utm_campaign=jazzin_dec26&utm_content=trackout_detour')
+ $('play').textContent='Get TrackOut on Google Play →'
+}
+draw()
+</script></body></html>
