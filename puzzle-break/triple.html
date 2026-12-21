@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can you clear three at once? • JazzIn Block Puzzle</title>
+<meta name="description" content="One domino, three spots. Find the triple clear in this free 9×9 Nonet challenge from JazzIn Block Puzzle. Play in your browser.">
+<link rel="canonical" href="https://trestas.github.io/puzzle-break/triple.html">
+<link rel="alternate" type="application/rss+xml" title="JazzIn Puzzle Break" href="feed.xml">
+<meta property="og:image" content="https://trestas.github.io/blockpuzzle/icon.png">
+<link rel="icon" href="../blockpuzzle/icon.png">
+<style>
+*{box-sizing:border-box}body{max-width:560px;margin:auto;padding:16px;background:#f8f6ef;color:#192858;font:16px/1.45 system-ui,sans-serif}
+a{color:#3749a7;font-weight:650}h1{font-size:clamp(25px,6vw,35px);line-height:1.13;margin:14px 0 8px}p{margin:8px 0 14px}
+#board{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));grid-template-rows:repeat(9,minmax(0,1fr));aspect-ratio:1;gap:3px;max-width:360px;background:#172453;border-radius:16px;padding:10px;margin:auto}
+#board span{border-radius:4px;background:#334570;color:#14224c;display:grid;place-items:center;font-size:clamp(14px,4vw,20px);font-weight:bold}
+#board .filled{background:#91a5fc;box-shadow:inset 0 -3px #718add}
+#board .pick{background:#ffcf74;cursor:pointer}
+#board .hit{background:#79edce;box-shadow:none}
+#board .placed{outline:2px solid white;outline-offset:-3px}
+#board span:nth-child(9n+3),#board span:nth-child(9n+6){margin-right:3px}
+#board span:nth-child(n+19):nth-child(-n+27),#board span:nth-child(n+46):nth-child(-n+54){margin-bottom:3px}
+nav,section{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;align-items:center;margin:12px auto}
+button,.cta{border:0;border-radius:12px;padding:11px 15px;background:white;color:#192858;font:inherit;font-weight:700;cursor:pointer}
+nav button{background:#ffcf74;min-width:60px}
+nav button[aria-pressed=true]{background:#79edce;outline:2px solid #192858}
+#result{text-align:center;min-height:3em;font-weight:600}
+details{border-bottom:1px solid #d5d9de;padding:10px 0}summary{cursor:pointer;font-weight:650}
+.cta{background:#384ab2;color:white;text-decoration:none}
+footer{font-size:14px;text-align:center}
+</style></head>
+<body><a href="./?p=3">← JazzIn Puzzle Break</a>
+<h1>One domino. Three spots.</h1>
+<p>Choose A, B or C to place a horizontal two-square block. Can you finish a full row, a column and a 3 × 3 box in one move?</p>
+<div id="board" aria-label="Nine by nine Nonet board"></div>
+<noscript><pre>###|##.|...
+#AA|##.|...
+###|##.|...
+---+---+---
+...|###|...
+###|#BB|###
+...|###|...
+---+---+---
+...|.##|###
+...|.##|CC#
+...|.##|###</pre>Filled squares are marked #.</noscript>
+<nav><button>A</button><button>B</button><button>C</button><button id="reset">Reset</button></nav>
+<div id="result" role="status">Blue squares are filled. Gold pairs are empty.</div>
+<details><summary>Hint</summary><p>Each spot fills a box. Check what it finishes beyond the box.</p></details>
+<details><summary>Show the solution</summary><p>B completes the fifth row, fifth column and middle box. A and C each finish just one box.</p></details>
+<section><a class="cta" id="play" href="../blockpuzzle/">Explore JazzIn Block Puzzle</a><button id="share">Share</button></section>
+<footer>Inspired by Nonet mode in <a href="../blockpuzzle/">JazzIn Block Puzzle</a> · <a href="feed.xml">RSS</a><br>SoloCodeLab · <a href="mailto:solocodelab@gmail.com">solocodelab@gmail.com</a></footer>
+<script>
+const $=id=>document.getElementById(id)
+const grid='#####.... #AA##.... #####.... ...###... ####BB### ...###... ....##### ....##CC# ....#####'.replaceAll(' ','')
+const groups=[]
+for(let i=0;i<9;i++){
+ const n=[0,1,2,3,4,5,6,7,8]
+ groups.push(n.map(j=>i*9+j),n.map(j=>i+j*9),n.map(j=>27*Math.floor(i/3)+3*(i%3)+9*Math.floor(j/3)+j%3))
+}
+const choices=[...document.querySelectorAll('nav button')].slice(0,3)
+function draw(k){
+ const full=groups.filter(g=>g.every(i=>grid[i]==='#'||grid[i]===k))
+ const hit=new Set(full.flat())
+ $('board').replaceChildren()
+ Array.from(grid).forEach((v,i)=>{
+ const el=document.createElement('span'),pair='ABC'.includes(v)
+ el.className=(hit.has(i)?'hit':pair?'pick':v==='#'?'filled':'')+(v===k?' placed':'')
+ el.textContent=pair?v:''
+ el.setAttribute('aria-label','Row '+(1+Math.floor(i/9))+', column '+(1+i%9)+', '+(pair?v:v==='#'?'filled':'empty'))
+ if(pair)el.onclick=()=>draw(v)
+ $('board').append(el)
+ })
+ choices.forEach(b=>b.setAttribute('aria-pressed',String(b.textContent===k)))
+ $('result').textContent=!k?'Blue squares are filled. Gold pairs are empty.':full.length===3?'Triple clear! The mint squares show all three completed groups.':'One box clears. Try another spot to finish all three.'
+}
+choices.forEach(b=>b.onclick=()=>draw(b.textContent))
+$('reset').onclick=()=>draw('')
+$('share').onclick=async()=>{const url='https://trestas.github.io/puzzle-break/triple.html?src=share'
+try{if(navigator.share)await navigator.share({title:'JazzIn Block Puzzle',text:'One domino, three spots. Can you find the triple clear?',url})
+else{await navigator.clipboard.writeText(url);$('share').textContent='Copied'}}catch(e){if(e.name!=='AbortError')window.prompt('Copy puzzle link',url)}}
+if(Date.now()<Date.parse('2027-01-01T00:00:00+02:00')){
+ const src=new URLSearchParams(location.search).get('src')
+ $('play').href='https://play.google.com/store/apps/details?id=com.solocodelab.blockpuzzle&referrer='+encodeURIComponent('utm_source='+(['rss','youtube','social','share'].includes(src)?src:'jazzin_web')+'&utm_medium=organic&utm_campaign=jazzin_dec26&utm_content=nonet_triple')
+ $('play').textContent='Get Block Puzzle on Google Play →'
+}
+draw('')
+</script></body></html>
