@@ -52,9 +52,10 @@ footer{font-size:14px;text-align:center}
 </div>
 <details><summary>Hint</summary><p>Each spot fills a box. Check what it finishes beyond the box.</p></details>
 <details><summary>Show the solution</summary><p>B completes the fifth row, fifth column and middle box. A and C each finish just one box.</p></details>
-<section><a class="cta" id="play" href="../blockpuzzle/">Explore JazzIn Block Puzzle</a><button id="share">Share</button></section>
+<section><a class="cta" id="play" href="https://play.google.com/store/apps/details?id=com.solocodelab.blockpuzzle">Get it on Google Play</a><button id="share">Share</button></section>
 <footer>Inspired by Nonet mode in <a href="../blockpuzzle/">JazzIn Block Puzzle</a> · <a href="feed.xml">RSS</a><br>SoloCodeLab · <a href="mailto:solocodelab@gmail.com">solocodelab@gmail.com</a></footer>
 <script>
+if(window.self!==window.top){const storeLink=document.querySelector('#play, #more');storeLink.target='_blank';storeLink.rel='noopener'}
 const $=id=>document.getElementById(id)
 const grid='#####.... #AA##.... #####.... ...###... ####BB### ...###... ....##### ....##CC# ....#####'.replaceAll(' ','')
 const groups=[]
@@ -93,7 +94,7 @@ try{if(navigator.share)await navigator.share({title:'JazzIn Block Puzzle',text:'
 else{await navigator.clipboard.writeText(url);$('share').textContent='Copied'}}catch(e){if(e.name!=='AbortError')window.prompt('Copy puzzle link',url)}}
 if(Date.now()<Date.parse('2027-01-01T00:00:00+02:00')){
  const src=new URLSearchParams(location.search).get('src')
- $('play').href='https://play.google.com/store/apps/details?id=com.solocodelab.blockpuzzle&referrer='+encodeURIComponent('utm_source='+(['rss','youtube','social','share'].includes(src)?src:'jazzin_web')+'&utm_medium=organic&utm_campaign=jazzin_dec26&utm_content='+(new URLSearchParams(location.search).get('round')==='count'?'nonet_count':'nonet_triple'))
+ $('play').href='https://play.google.com/store/apps/details?id=com.solocodelab.blockpuzzle&referrer='+encodeURIComponent('utm_source='+(['plaxzy','rss','youtube','social','share'].includes(src)?src:'jazzin_web')+'&utm_medium=organic&utm_campaign=jazzin_dec26&utm_content='+(new URLSearchParams(location.search).get('round')==='count'?'nonet_count':'nonet_triple'))
  $('play').textContent='Get Block Puzzle on Google Play →'
 }
 draw(new URLSearchParams(location.search).get('round')==='count'?'B':'')

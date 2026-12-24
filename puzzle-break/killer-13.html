@@ -14,15 +14,37 @@
 <p>These five cells belong to one row of a Killer Sudoku. Use digits 1 to 9 without repeating any. Each dashed box is a cage. Its digits must add up to the number in gold.</p>
 <figure aria-label="Two cells sum to 4. Three more cells in the same row sum to 13."><div>4<b>□ □</b></div><div>13<b>□ □ □</b></div></figure>
 <p>You can prove one digit belongs in the second cage without knowing the other two. Can you find it?</p>
+<div id="digits" hidden>
+<p>Choose a digit to test your reasoning.</p>
+<div id="choices" style="display:flex;flex-wrap:wrap;gap:8px"></div>
+<p role="status" id="feedback"></p>
+</div>
 <details><summary>Give me a hint</summary><p>Solve the first cage. Cross those two digits off your list, then try to make 13 without the smallest remaining digit.</p></details>
 <details><summary>Show the proof</summary><p>The first cage holds 1 and 3. Without <strong>2</strong>, the smallest possible sum in the second cage would be 4 + 5 + 6 = 15. That is already too high.</p><p>Both valid triples, 2 + 4 + 7 and 2 + 5 + 6, contain 2.</p></details>
-<p><a class="badge" id="play" href="../sudoku/">Explore JazzIn Sudoku</a></p>
+<p><a class="badge" id="play" href="https://play.google.com/store/apps/details?id=com.solocodelab.nonet">Get it on Google Play</a></p>
 <p><a href="./?p=2">Try a route puzzle next →</a></p>
 <footer>SoloCodeLab · <a href="feed.xml">Puzzle feed (RSS)</a> · <a href="mailto:solocodelab@gmail.com">solocodelab@gmail.com</a></footer>
 <script>
+if(window.self!==window.top){const storeLink=document.querySelector('#play, #more');storeLink.target='_blank';storeLink.rel='noopener'}
+const feedback=document.getElementById('feedback')
+for(let digit=1;digit<=9;digit++){
+ const button=document.createElement('button')
+ button.type='button'
+ button.textContent=digit
+ button.style.cssText='min-width:48px;min-height:48px;border-radius:12px;border:2px solid #94f5dc;background:#192858;color:white;font:700 20px system-ui;cursor:pointer'
+ button.onclick=()=>{
+  for(const other of document.querySelectorAll('#choices button')){
+   other.setAttribute('aria-pressed',String(other===button))
+   other.style.background=other===button?'#3656ac':'#192858'
+  }
+  feedback.textContent=digit===2?'Correct! Both 2 + 4 + 7 and 2 + 5 + 6 need a 2.':digit===1||digit===3?'The first cage already uses '+digit+'. Digits cannot repeat in this row.':digit>=8?'With '+digit+', even the smallest remaining pair, 2 and 4, takes the sum above 13.':'Try '+([4,7].includes(digit)?'2 + 5 + 6':'2 + 4 + 7')+'. That makes 13 without a '+digit+'.'
+ }
+ document.getElementById('choices').append(button)
+}
+document.getElementById('digits').hidden=false
 if(Date.now()<Date.parse('2027-01-01T00:00:00+02:00')){
 const a=document.getElementById('play'),src=new URLSearchParams(location.search).get('src')
-a.href='https://play.google.com/store/apps/details?id=com.solocodelab.nonet&referrer='+encodeURIComponent('utm_source='+(['rss','youtube','social'].includes(src)?src:'jazzin_web')+'&utm_medium=organic&utm_campaign=jazzin_dec26&utm_content=killer13')
+a.href='https://play.google.com/store/apps/details?id=com.solocodelab.nonet&referrer='+encodeURIComponent('utm_source='+(['plaxzy','rss','youtube','social'].includes(src)?src:'jazzin_web')+'&utm_medium=organic&utm_campaign=jazzin_dec26&utm_content=killer13')
 a.textContent='Get JazzIn Sudoku on Google Play →'
 }
 </script></main></body></html>

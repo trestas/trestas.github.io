@@ -37,9 +37,10 @@ footer{font-size:14px;text-align:center}
 <details><summary>Hint</summary><p>Which diamond makes you walk back the way you came? Collect it first.</p></details>
 <details><summary>Show the shortest route</summary><p>↓ ↓ ↑ ↑ → → ↓ ↓ ↓ ↓ → →</p><p>Return to the start after the first gem. Take the middle column straight down to the second.</p></details>
 <p>This mini puzzle has fixed walls. In JazzIn Boulder, digging can set rocks in motion. Try the demo cave, then explore 25 levels on Android.</p>
-<section><a class="cta" id="play" href="../boulder/">Explore JazzIn Boulder</a><a href="https://www.youtube.com/watch?v=o78S6fzwQ5I">Watch the trailer</a></section>
+<section><a class="cta" id="play" href="https://play.google.com/store/apps/details?id=com.solocodelab.boulder">Get it on Google Play</a><a href="https://www.youtube.com/watch?v=o78S6fzwQ5I">Watch the trailer</a></section>
 <footer>SoloCodeLab · <a href="feed.xml">RSS</a> · <a href="mailto:solocodelab@gmail.com">solocodelab@gmail.com</a></footer>
 <script>
+if(window.self!==window.top){const storeLink=document.querySelector('#play, #more');storeLink.target='_blank';storeLink.rel='noopener'}
 const $=id=>document.getElementById(id),wall=[6,8,11,14,15,20,21],path=[0]
 const here=()=>path.at(-1),gems=()=>Number(path.includes(10))+Number(path.includes(22))
 function near(i){return Math.abs(i%5-here()%5)+Math.abs(Math.floor(i/5)-Math.floor(here()/5))===1}
@@ -69,7 +70,7 @@ try{if(navigator.share)await navigator.share({title:'JazzIn Boulder',text:'Two g
 else{await navigator.clipboard.writeText(url);$('share').textContent='Copied'}}catch(e){if(e.name!=='AbortError')window.prompt('Copy puzzle link',url)}}
 if(Date.now()<Date.parse('2027-01-01T00:00:00+02:00')){
  const src=new URLSearchParams(location.search).get('src')
- $('play').href='https://play.google.com/store/apps/details?id=com.solocodelab.boulder&referrer='+encodeURIComponent('utm_source='+(['rss','youtube','social','share'].includes(src)?src:'jazzin_web')+'&utm_medium=organic&utm_campaign=jazzin_dec26&utm_content=boulder_escape')
+ $('play').href='https://play.google.com/store/apps/details?id=com.solocodelab.boulder&referrer='+encodeURIComponent('utm_source='+(['plaxzy','rss','youtube','social','share'].includes(src)?src:'jazzin_web')+'&utm_medium=organic&utm_campaign=jazzin_dec26&utm_content=boulder_escape')
  $('play').textContent='Get Boulder on Google Play →'
 }
 draw()
