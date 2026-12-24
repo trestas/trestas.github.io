@@ -44,6 +44,12 @@ footer{font-size:14px;text-align:center}
 ...|.##|###</pre>Filled squares are marked #.</noscript>
 <nav><button>A</button><button>B</button><button>C</button><button id="reset">Reset</button></nav>
 <div id="result" role="status">Blue squares are filled. Gold pairs are empty.</div>
+<div id="bonus" hidden style="background:#e8edff;padding:14px;border-radius:16px;text-align:center">
+<strong>Bonus · Count the clear</strong>
+<p>How many squares disappear when the row, column and box clear together? Include the domino and count each square once.</p>
+<div id="counts"><button>17</button> <button>21</button> <button>25</button> <button>27</button></div>
+<p role="status" id="answer"></p>
+</div>
 <details><summary>Hint</summary><p>Each spot fills a box. Check what it finishes beyond the box.</p></details>
 <details><summary>Show the solution</summary><p>B completes the fifth row, fifth column and middle box. A and C each finish just one box.</p></details>
 <section><a class="cta" id="play" href="../blockpuzzle/">Explore JazzIn Block Puzzle</a><button id="share">Share</button></section>
@@ -60,6 +66,14 @@ const choices=[...document.querySelectorAll('nav button')].slice(0,3)
 function draw(k){
  const full=groups.filter(g=>g.every(i=>grid[i]==='#'||grid[i]===k))
  const hit=new Set(full.flat())
+ $('bonus').hidden=full.length!==3
+ $('answer').textContent=''
+ for(const b of $('counts').children){
+  b.onclick=()=>{
+   const right=Number(b.textContent)===hit.size
+   $('answer').textContent=right?'Correct! The row clears 9 squares. The column adds 8 more. Four corners of the box remain. That makes 21.':b.textContent==='17'?'That covers the row and column. What about the corners of the box?':'Some squares belong to more than one group. Count the row first, then add only new squares.'
+  }
+ }
  $('board').replaceChildren()
  Array.from(grid).forEach((v,i)=>{
  const el=document.createElement('span'),pair='ABC'.includes(v)
@@ -70,7 +84,7 @@ function draw(k){
  $('board').append(el)
  })
  choices.forEach(b=>b.setAttribute('aria-pressed',String(b.textContent===k)))
- $('result').textContent=!k?'Blue squares are filled. Gold pairs are empty.':full.length===3?'Triple clear! The mint squares show all three completed groups.':'One box clears. Try another spot to finish all three.'
+ $('result').textContent=!k?'Blue squares are filled. Gold pairs are empty.':full.length===3?'Triple clear! Count the mint squares in the bonus round below.':'One box clears. Try another spot to finish all three.'
 }
 choices.forEach(b=>b.onclick=()=>draw(b.textContent))
 $('reset').onclick=()=>draw('')
@@ -79,8 +93,8 @@ try{if(navigator.share)await navigator.share({title:'JazzIn Block Puzzle',text:'
 else{await navigator.clipboard.writeText(url);$('share').textContent='Copied'}}catch(e){if(e.name!=='AbortError')window.prompt('Copy puzzle link',url)}}
 if(Date.now()<Date.parse('2027-01-01T00:00:00+02:00')){
  const src=new URLSearchParams(location.search).get('src')
- $('play').href='https://play.google.com/store/apps/details?id=com.solocodelab.blockpuzzle&referrer='+encodeURIComponent('utm_source='+(['rss','youtube','social','share'].includes(src)?src:'jazzin_web')+'&utm_medium=organic&utm_campaign=jazzin_dec26&utm_content=nonet_triple')
+ $('play').href='https://play.google.com/store/apps/details?id=com.solocodelab.blockpuzzle&referrer='+encodeURIComponent('utm_source='+(['rss','youtube','social','share'].includes(src)?src:'jazzin_web')+'&utm_medium=organic&utm_campaign=jazzin_dec26&utm_content='+(new URLSearchParams(location.search).get('round')==='count'?'nonet_count':'nonet_triple'))
  $('play').textContent='Get Block Puzzle on Google Play →'
 }
-draw('')
+draw(new URLSearchParams(location.search).get('round')==='count'?'B':'')
 </script></body></html>
