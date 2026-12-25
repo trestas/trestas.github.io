@@ -21,10 +21,49 @@
 </div>
 <details><summary>Give me a hint</summary><p>Solve the first cage. Cross those two digits off your list, then try to make 13 without the smallest remaining digit.</p></details>
 <details><summary>Show the proof</summary><p>The first cage holds 1 and 3. Without <strong>2</strong>, the smallest possible sum in the second cage would be 4 + 5 + 6 = 15. That is already too high.</p><p>Both valid triples, 2 + 4 + 7 and 2 + 5 + 6, contain 2.</p></details>
+<section id="bonus" style="border-top:2px solid #94f5dc;margin-top:24px;padding-top:12px">
+<h2>One more clue</h2><p>Use digits 1–9 without repeating any in the row. Two cells add up to 4. Three others add up to 13.</p>
+<p>A <strong id="outside">5</strong> sits in this row outside both cages. Which three digits go in the 13 cage now?</p>
+<div id="sets" style="display:flex;flex-wrap:wrap;gap:10px">
+<button type="button">2 + 5 + 6</button>
+<button type="button">2 + 4 + 7</button>
+<button type="button">3 + 4 + 6</button>
+</div>
+<p role="status" id="proof"></p>
+<p><a id="swap" href="?clue=7#bonus">Try a different clue →</a></p>
+<button type="button" id="share">Share the other puzzle</button>
+<p id="manual" hidden style="overflow-wrap:anywhere">Copy this challenge link<br><a id="challenge"></a></p>
+</section>
+<style>#bonus button{padding:12px 16px;min-height:48px;border-radius:12px;border:2px solid #94f5dc;background:#192858;color:white;font:600 16px system-ui;cursor:pointer}#bonus button:hover,#bonus button:focus-visible{background:#3656ac}#bonus{scroll-margin-top:16px}</style>
 <p><a class="badge" id="play" href="https://play.google.com/store/apps/details?id=com.solocodelab.nonet">Get it on Google Play</a></p>
 <p><a href="./?p=2">Try a route puzzle next →</a></p>
 <footer>SoloCodeLab · <a href="feed.xml">Puzzle feed (RSS)</a> · <a href="mailto:solocodelab@gmail.com">solocodelab@gmail.com</a></footer>
 <script>
+const el=id=>document.getElementById(id)
+const query=new URLSearchParams(location.search)
+const clue=query.get('clue')==='7'?7:5
+const alternate=clue===5?7:5
+el('outside').textContent=clue
+const next=new URL(location.href)
+next.search='?clue='+alternate
+next.hash='bonus'
+if(['rss','youtube','social','plaxzy','friend'].includes(query.get('src')))next.searchParams.set('src',query.get('src'))
+el('swap').href=next.href
+next.searchParams.set('src','friend')
+el('challenge').href=el('challenge').textContent=next.href
+el('share').onclick=async()=>{
+ try{
+  if(navigator.share)await navigator.share({title:'JazzIn Killer Sudoku',text:'Two cages, one extra clue. Can you find the three digits?',url:next.href})
+  else el('manual').hidden=false
+ }catch(err){if(err.name!=='AbortError')el('manual').hidden=false}
+}
+for(const option of el('sets').querySelectorAll('button')){
+ option.onclick=()=>{
+  const answer=option.textContent
+  el('proof').textContent=answer.includes('3')?'The first cage needs 1 and 3. That uses up the 3.':answer.includes(String(clue))?'The '+clue+' is already in this row. Try a sum without it.':'Correct! The first cage uses 1 and 3. The extra '+clue+' rules out the other sum, leaving '+answer+' = 13.'
+ }
+}
+
 if(window.self!==window.top){const storeLink=document.querySelector('#play, #more');storeLink.target='_blank';storeLink.rel='noopener'}
 const feedback=document.getElementById('feedback')
 for(let digit=1;digit<=9;digit++){
@@ -44,7 +83,7 @@ for(let digit=1;digit<=9;digit++){
 document.getElementById('digits').hidden=false
 if(Date.now()<Date.parse('2027-01-01T00:00:00+02:00')){
 const a=document.getElementById('play'),src=new URLSearchParams(location.search).get('src')
-a.href='https://play.google.com/store/apps/details?id=com.solocodelab.nonet&referrer='+encodeURIComponent('utm_source='+(['plaxzy','rss','youtube','social'].includes(src)?src:'jazzin_web')+'&utm_medium=organic&utm_campaign=jazzin_dec26&utm_content=killer13')
+a.href='https://play.google.com/store/apps/details?id=com.solocodelab.nonet&referrer='+encodeURIComponent('utm_source='+(['plaxzy','rss','youtube','social','friend'].includes(src)?src:'jazzin_web')+'&utm_medium=organic&utm_campaign=jazzin_dec26&utm_content=killer13'+(query.has('clue')?'_clue'+clue:''))
 a.textContent='Get JazzIn Sudoku on Google Play →'
 }
 </script></main></body></html>
