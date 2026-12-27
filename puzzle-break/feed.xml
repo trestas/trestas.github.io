@@ -2,6 +2,11 @@
 <rss version="2.0"><channel>
 <title>JazzIn Puzzle Break</title><link>https://trestas.github.io/puzzle-break/</link>
 <description>Short logic puzzles with hints and solutions from SoloCodeLab.</description><language>en</language>
+<item><title>Boulder: collect the bottom diamond first</title>
+<link>https://trestas.github.io/puzzle-break/#boulder-bottom-first</link>
+<guid isPermaLink="false">jazzin-boulder-bottom-first-20261227</guid>
+<pubDate>Sun, 27 Dec 2026 17:16:11 GMT</pubDate>
+<description>Collect the bottom diamond before the left one and reach E. How few moves do you need? Try your route on the playable board.</description></item>
 <item><title>TrackOut: predict the turns before you move</title>
 <link>https://trestas.github.io/puzzle-break/detour.html?src=rss#guess</link>
 <guid isPermaLink="false">jazzin-trackout-turns-20261226</guid>
