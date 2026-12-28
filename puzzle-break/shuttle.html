@@ -27,7 +27,7 @@ footer{font-size:14px;text-align:center;margin-top:16px}
 </style></head>
 <body><a href="./?p=5">← JazzIn Puzzle Break</a>
 <h1>Tile Shuttle</h1>
-<p>Tap an arrow to push your tile into a row or column. The tile that slides out becomes your next one. Match the small corner labels to turn every gold square green.</p>
+<p>Tap an arrow to push your tile into a row or column. The letter or star beside each arrow shows what will slide out into your hand. Match the small corner labels to turn every gold square green.</p>
 <header><span id="level"></span><span>In hand &nbsp;<b id="hand"></b></span></header>
 <div id="board" aria-label="Tile board with push arrows"></div>
 <noscript>Enable JavaScript to play these three puzzles.</noscript>
@@ -40,7 +40,7 @@ footer{font-size:14px;text-align:center;margin-top:16px}
 if(window.self!==window.top){const storeLink=document.querySelector('#play, #more');storeLink.target='_blank';storeLink.rel='noopener'}
 const $=id=>document.getElementById(id)
 const levels=[[{4:'★',1:'C'},[0,8]],[{4:'★',6:'D',2:'E'},[6,2,11]],[{4:'A',0:'C',8:'★'},[1,5,1,8]]]
-const initial='★BCDEFGHIA', tiles=[],stack=[]
+const initial='★BCDEFGHIA', tiles=[],gates=[],stack=[]
 let level=0,state=initial
 function describe(d){return (d<6?'Row ':'Column ')+(Math.floor((d%6)/2)+1)+' '+['→','←','↓','↑'][(d<6?0:2)+d%2]}
 function slide(str,d){
@@ -58,12 +58,18 @@ for(let y=0;y<5;y++)for(let x=0;x<5;x++){
  const b=document.createElement(edge!==end?'button':'span')
  if(edge!==end){
  const d=edge?2*(y-1)+Number(x===4):6+2*(x-1)+Number(y===4)
- b.textContent=describe(d).slice(-1);b.setAttribute('aria-label',describe(d));b.onclick=()=>push(d)
+ gates.push({button:b,direction:d});b.onclick=()=>push(d)
  }else if(!edge)tiles.push(b)
  $('board').append(b)
 }
 function draw(){
  const [goal,route]=levels[level]
+ for(const {button,direction} of gates){
+  const label=describe(direction)
+  const outgoing=slide(state,direction)[9]
+  button.textContent=label.slice(-1)+' '+outgoing
+  button.setAttribute('aria-label',label+'. Sends '+outgoing+' into your hand.')
+ }
  tiles.forEach((b,i)=>{
  b.textContent=state[i];b.className='tile'
  if(goal[i]){const mark=document.createElement('small');mark.textContent=goal[i];b.append(mark);b.className+=state[i]===goal[i]?' right':' target'}
